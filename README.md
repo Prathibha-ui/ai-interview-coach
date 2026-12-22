@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+
+# AI Interview Coach 🎙️
+
+A real-time mock interview platform that analyzes speech, eye contact, posture, and answer quality — built to help candidates practice smarter.
+
+## What It Does
+
+AI Interview Coach simulates mock interviews across 5 interview types:
+
+| Type | Focus |
+|---|---|
+| HR | Behavioral and situational questions |
+| Technical | Engineering concepts |
+| DSA | Data structures and algorithms |
+| OOP | Object-oriented programming |
+| DBMS | Database concepts and queries |
+
+## Features
+
+- AI-powered interview questions
+- Real-time speech transcription
+- Webcam and microphone integration
+- Answer quality evaluation
+- Interview session summary
+- Performance feedback
+
+## Tech Stack
+
+- **Frontend:** Next.js, React, TypeScript
+- **Backend:** Next.js API Routes, Node.js
+- **Database/Auth:** Firebase
+- **AI:** LLM APIs
+- **Tools:** Git, GitHub, VS Code
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Prathibha-ui/ai-interview-coach.git
+```
+
+### 2. Navigate to the project
+
+```bash
+cd ai-interview-coach
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Configure environment variables
+
+Create a `.env.local` file and add the required Firebase and API configuration.
+
+Refer to `.env.local.example` for the required variable names.
+
+### 5. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```text
+intervai/
+├── public/
+├── src/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── dashboard/
+│   │   ├── interview/
+│   │   ├── login/
+│   │   └── signup/
+│   ├── components/
+│   ├── hooks/
+│   └── lib/
+├── package.json
+├── package-lock.json
+└── README.md
+```
 
-## Learn More
+## Status
 
-To learn more about Next.js, take a look at the following resources:
+Active development 🚀
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Author
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**Prathibha Bugga**
 
-## Deploy on Vercel
+B.Tech CSE · KARE
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[GitHub](https://github.com/Prathibha-ui)

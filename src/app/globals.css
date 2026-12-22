@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm, low-saturation charcoal — not the blue-tinted "AI dark mode" default */
+  --background: #131015;
+  --foreground: #f2ede4;
+  --muted: rgba(242, 237, 228, 0.62);
+
+  /* Two accents pulled from studio-lamp / analog-recording warmth,
+     not the cyan/teal or cream/terracotta combos every AI tool defaults to */
+  --accent-gold: #d1a44a;
+  --accent-wine: #8c4a56;
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), Arial, Helvetica, sans-serif;
+}
+
+/* ---------- Glassmorphism, done properly ----------
+   Real glass reads as: light catching a top edge, a soft inner
+   highlight, a diffuse shadow lifting it off the page, and a blur
+   strong enough to actually obscure what's behind it — not just a
+   translucent bg with a thin border. */
+.glass-card {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.09),
+    rgba(255, 255, 255, 0.02) 60%
+  );
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-top-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    0 12px 40px -12px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    120% 80% at 15% 0%,
+    rgba(209, 164, 74, 0.08),
+    transparent 60%
+  );
+  pointer-events: none;
+}
+
+.glass-card-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.glass-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: rgba(209, 164, 74, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.03) 60%
+  );
+}
+
+@keyframes letter-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bar-settle {
+  0% {
+    transform: scaleY(0.15);
+    opacity: 0.3;
+  }
+  40% {
+    transform: scaleY(1.4);
+    opacity: 1;
+  }
+  70% {
+    transform: scaleY(0.7);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.letter-rise {
+  display: inline-block;
+  opacity: 0;
+  animation: letter-rise 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: bar-settle 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.fade-up {
+  opacity: 0;
+  animation: fade-up 0.7s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter-rise,
+  .eq-bar,
+  .fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
